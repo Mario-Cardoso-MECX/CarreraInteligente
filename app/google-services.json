@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "12045254701",
+    "firebase_url": "https://carrerainteligente-default-rtdb.firebaseio.com",
+    "project_id": "carrerainteligente",
+    "storage_bucket": "carrerainteligente.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:12045254701:android:af90511b88b9c2fe28b8a4",
+        "android_client_info": {
+          "package_name": "com.example.carrerainteligente"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDUKY98sZ5WLMM1TqhjPMkbEkqrrHEuUtc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

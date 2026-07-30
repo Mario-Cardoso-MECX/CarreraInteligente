@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/layoutPrincipal"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0A0B10"
+    android:padding="5dp">
+
+    <LinearLayout
+        android:id="@+id/panelTestigos"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:background="#11131C"
+        android:padding="5dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SAT: "
+            android:textSize="10sp"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="#5C6BC0"/>
+        <TextView
+            android:id="@+id/tvFirebase"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="BUSCANDO"
+            android:textSize="10sp"
+            android:fontFamily="sans-serif-black"
+            android:textColor="#FF5252"
+            android:layout_marginEnd="8dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ESP: "
+            android:textSize="10sp"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="#5C6BC0"/>
+        <TextView
+            android:id="@+id/tvEsp32"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="OFFLINE"
+            android:textSize="10sp"
+            android:fontFamily="sans-serif-black"
+            android:textColor="#FF5252"
+            android:layout_marginEnd="8dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SENS: "
+            android:textSize="10sp"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="#5C6BC0"/>
+        <TextView
+            android:id="@+id/tvSensorActivo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ESPERA"
+            android:textSize="10sp"
+            android:fontFamily="sans-serif-black"
+            android:textColor="#00E676"
+            android:layout_marginEnd="8dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="RED: "
+            android:textSize="10sp"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="#5C6BC0"/>
+        <TextView
+            android:id="@+id/tvWifiSsid"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="DESCONOCIDO"
+            android:textSize="10sp"
+            android:fontFamily="sans-serif-black"
+            android:textColor="#FF5252"
+            android:layout_marginEnd="8dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="LAG: "
+            android:textSize="10sp"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="#5C6BC0"/>
+        <TextView
+            android:id="@+id/tvPing"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="-- ms"
+            android:textSize="10sp"
+            android:fontFamily="sans-serif-black"
+            android:textColor="#FFFFFF"
+            android:layout_marginEnd="8dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="BT: "
+            android:textSize="10sp"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="#5C6BC0"/>
+        <TextView
+            android:id="@+id/tvEstadoBT"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="DESCONECTADO"
+            android:textSize="10sp"
+            android:fontFamily="sans-serif-black"
+            android:textColor="#FF5252"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/panelVelocidad"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        app:layout_constraintWidth_percent="0.33"
+        app:layout_constraintTop_toBottomOf="@id/panelTestigos"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="POTENCIA"
+            android:textSize="16sp"
+            android:letterSpacing="0.1"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="#8C9EFF"
+            android:layout_marginBottom="5dp"/>
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="130dp"
+            android:layout_height="130dp"
+            app:cardCornerRadius="65dp"
+            app:cardBackgroundColor="#1A00D4FF"
+            app:cardElevation="10dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:background="@drawable/circulo_neon">
+
+                <TextView
+                    android:id="@+id/tvVelocidad"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0"
+                    android:textSize="40sp"
+                    android:fontFamily="sans-serif-black"
+                    android:textColor="#00E5FF"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="%"
+                    android:textSize="14sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="#00E5FF"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <ProgressBar
+            android:id="@+id/pbVelocidad"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="110dp"
+            android:layout_height="8dp"
+            android:max="100"
+            android:progress="0"
+            android:progressTint="#00E5FF"
+            android:layout_marginTop="10dp"/>
+
+        <Button
+            android:id="@+id/btnLuces"
+            android:layout_width="130dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="LUCES: AUTO"
+            android:textColor="#FFFFFF"
+            android:textSize="10sp"
+            android:backgroundTint="#5C6BC0"
+            android:fontFamily="sans-serif-black" />
+
+        <Button
+            android:id="@+id/btnConectarBT"
+            android:layout_width="130dp"
+            android:layout_height="wrap_content"
+            android:text="VINCULAR BT"
+            android:textColor="#FFFFFF"
+            android:textSize="10sp"
+            android:backgroundTint="#009688"
+            android:fontFamily="sans-serif-black" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        app:layout_constraintWidth_percent="0.34"
+        app:layout_constraintTop_toBottomOf="@id/panelTestigos"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toEndOf="@id/panelVelocidad">
+
+        <TextView
+            android:id="@+id/tvEstado"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="P"
+            android:textSize="35sp"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="#5C6BC0"
+            android:layout_marginBottom="5dp"/>
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="100dp"
+            app:cardCornerRadius="10dp"
+            app:cardBackgroundColor="#0D4B0082"
+            app:cardElevation="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:background="#1100E5FF">
+
+                <TextView
+                    android:id="@+id/imgCarroAnimado"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🚘"
+                    android:textSize="70sp"
+                    android:shadowColor="#00E5FF"
+                    android:shadowDx="0"
+                    android:shadowDy="20"
+                    android:shadowRadius="30" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <TextView
+            android:id="@+id/tvEstadoDetalle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="PARKING"
+            android:textSize="14sp"
+            android:letterSpacing="0.2"
+            android:fontFamily="sans-serif-black"
+            android:textColor="#5C6BC0"
+            android:layout_marginTop="5dp"/>
+
+        <Button
+            android:id="@+id/btnReversa"
+            android:layout_width="130dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="MODO: DRIVE"
+            android:textColor="#FFFFFF"
+            android:textSize="10sp"
+            android:backgroundTint="#5C6BC0"
+            android:fontFamily="sans-serif-black" />
+
+        <Button
+            android:id="@+id/btnSelectorModo"
+            android:layout_width="130dp"
+            android:layout_height="wrap_content"
+            android:text="MODO: WIFI"
+            android:textColor="#FFFFFF"
+            android:textSize="10sp"
+            android:backgroundTint="#2962FF"
+            android:fontFamily="sans-serif-black" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        app:layout_constraintWidth_percent="0.33"
+        app:layout_constraintTop_toBottomOf="@id/panelTestigos"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="RUMBO"
+            android:textSize="16sp"
+            android:letterSpacing="0.1"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="#8C9EFF"
+            android:layout_marginBottom="10dp"/>
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="130dp"
+            android:layout_height="130dp"
+            app:cardCornerRadius="65dp"
+            app:cardBackgroundColor="#1A7C4DFF"
+            app:cardElevation="10dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center">
+
+                <TextView
+                    android:id="@+id/tvDireccion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="CENTRO"
+                    android:textSize="24sp"
+                    android:fontFamily="sans-serif-black"
+                    android:textColor="#B388FF"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <TextView
+            android:id="@+id/tvModelo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="HARDWARE: CUBOT"
+            android:textSize="10sp"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="#424242"
+            android:layout_marginTop="10dp"/>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="5dp">
+
+            <Button
+                android:id="@+id/btnResetWifi"
+                android:layout_width="65dp"
+                android:layout_height="wrap_content"
+                android:text="OLVIDAR"
+                android:textColor="#FFFFFF"
+                android:textSize="8sp"
+                android:backgroundTint="#D50000"
+                android:layout_marginEnd="5dp"
+                android:fontFamily="sans-serif-black" />
+
+            <Button
+                android:id="@+id/btnTerminalWifi"
+                android:layout_width="65dp"
+                android:layout_height="wrap_content"
+                android:text="TERMINAL"
+                android:textColor="#FFFFFF"
+                android:textSize="8sp"
+                android:backgroundTint="#00B0FF"
+                android:fontFamily="sans-serif-black" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnCandado"
+            android:layout_width="135dp"
+            android:layout_height="wrap_content"
+            android:text="CANDADO: LIBRE"
+            android:textColor="#FFFFFF"
+            android:textSize="10sp"
+            android:backgroundTint="#5C6BC0"
+            android:fontFamily="sans-serif-black" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
